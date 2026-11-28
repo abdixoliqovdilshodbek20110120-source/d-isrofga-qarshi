@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Baraka</title>
+<style>
+:root{--bg:#eaf6ee;--card:#ffffffcc;--tx:#14301f;--mu:#5d7466;--g:#2e9e5b;--bd:#ffffffaa;--ov:#ffffff55;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1912;--card:#16261dcc;--tx:#e8f2ea;--mu:#9fb4a6;--bd:#ffffff18;--ov:#0b150f99}}
+:root[data-theme="dark"]{--bg:#0d1912;--card:#16261dcc;--tx:#e8f2ea;--mu:#9fb4a6;--bd:#ffffff18;--ov:#0b150f99}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%}
+body{color:var(--tx);font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 800' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23bfeed0'/%3E%3Cstop offset='.55' stop-color='%23fff1d6'/%3E%3Cstop offset='1' stop-color='%23ffd9b0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='800' fill='url(%23s)'/%3E%3Ccircle cx='310' cy='150' r='70' fill='%23ffb35c' opacity='.85'/%3E%3Cpath d='M0 520Q120 430 240 500T400 470V800H0z' fill='%2378c995'/%3E%3Cpath d='M0 600Q150 520 280 590T400 560V800H0z' fill='%2347ad73'/%3E%3Cpath d='M0 690Q130 630 260 680T400 650V800H0z' fill='%232e9060'/%3E%3Cg fill='%23fff' opacity='.55'%3E%3Cellipse cx='80' cy='120' rx='50' ry='16'/%3E%3Cellipse cx='120' cy='108' rx='34' ry='14'/%3E%3C/g%3E%3Cg%3E%3Ccircle cx='70' cy='640' r='16' fill='%23e8503c'/%3E%3Ccircle cx='320' cy='720' r='14' fill='%23ffb020'/%3E%3Cpath d='M180 700q14-30 30 0q-14 18-30 0z' fill='%23ff8a3d'/%3E%3C/g%3E%3C/svg%3E") center/cover fixed;overflow:hidden}
+body::before{content:"";position:fixed;inset:0;background:var(--ov);backdrop-filter:blur(2px);pointer-events:none}
+#app{max-width:520px;margin:0 auto;height:100%;display:flex;flex-direction:column;position:relative}
+#splash{position:fixed;inset:0;z-index:50;background:linear-gradient(160deg,#1f7a45,#2e9e5b 60%,#7ad39a);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;transition:opacity .9s}
+#splash svg{width:120px;animation:fl 3s ease-in-out infinite}#splash h1{margin:12px 0 2px;font-size:36px;animation:up 1.2s both}#splash p{margin:0;animation:up 1.6s both}
+.hide{opacity:0;pointer-events:none}
+.bub{position:absolute;border-radius:50%;background:#fff3;animation:rise 6s infinite}
+@keyframes fl{50%{transform:translateY(-14px)}}@keyframes up{from{opacity:0;transform:translateY(20px)}}@keyframes rise{from{transform:translateY(40px);opacity:.8}to{transform:translateY(-90vh);opacity:0}}
+@keyframes pg{from{opacity:0;transform:translateX(36px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes sh{from{transform:translateY(100%)}}
+main{flex:1;overflow:auto;padding:14px 14px 96px;animation:pg .45s cubic-bezier(.2,.8,.2,1)}
+h2{margin:4px 0 12px;font-size:24px}
+.card{background:var(--card);backdrop-filter:blur(14px);border:1px solid var(--bd);border-radius:20px;padding:14px;margin-bottom:12px;box-shadow:0 4px 18px #0001;transition:transform .25s,box-shadow .25s}
+.card:hover,.card.hv{transform:translateY(-5px) scale(1.01);box-shadow:0 14px 30px #2e9e5b44}
+input,select,textarea{width:100%;padding:12px;margin:5px 0;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);font:inherit;transition:box-shadow .2s}
+input:focus,select:focus,textarea:focus{outline:0;box-shadow:0 0 0 3px #2e9e5b66}
+button,.btn{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:12px 16px;background:linear-gradient(135deg,#2e9e5b,#46c27a);color:#fff;font-weight:600;transition:transform .2s,box-shadow .2s,filter .2s;text-decoration:none;display:inline-block;text-align:center}
+button:hover,.btn:hover,button.hv{transform:translateY(-2px);box-shadow:0 8px 18px #2e9e5b55;filter:brightness(1.07)}button:active{transform:scale(.96)}
+button.s{background:var(--card);color:var(--tx);border:1px solid var(--bd)}
+.w{width:100%;margin-top:8px}
+.tabs{display:flex;gap:6px;margin-bottom:10px}.tabs button{flex:1}
+.err{color:#d6453d;font-size:13px;min-height:18px}
+nav{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:496px;display:flex;background:var(--card);backdrop-filter:blur(18px);border:1px solid var(--bd);border-radius:24px;padding:6px;box-shadow:0 10px 30px #0003}
+nav button{flex:1;background:none;color:var(--mu);padding:6px 2px;font-size:11px;box-shadow:none;border-radius:16px}
+nav button:hover,nav button.hv{color:var(--g);transform:translateY(-4px);box-shadow:none;background:#2e9e5b18}
+nav button svg{display:block;margin:0 auto 2px;width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--g);background:#2e9e5b22}
+.pic{height:120px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:64px;margin-bottom:10px;transition:transform .3s}.card:hover .pic,.card.hv .pic{transform:scale(1.05) rotate(-2deg)}
+.chip{display:inline-block;padding:3px 10px;border-radius:99px;background:#2e9e5b22;color:var(--g);font-size:12px}
+.chips{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;padding-bottom:4px}.chips button{white-space:nowrap;padding:8px 14px}
+.row{display:flex;align-items:center;gap:10px}.sp{justify-content:space-between}.mu{color:var(--mu);font-size:13px}
+.av{width:86px;height:86px;border-radius:50%;background:linear-gradient(45deg,#f9a03f,#e1306c,#833ab4);padding:3px;flex:none}
+.av div{width:100%;height:100%;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700}
+.st{display:flex;flex:1;justify-content:space-around;text-align:center}.st b{display:block;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:12px}
+.grid div{aspect-ratio:1;background:var(--card);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:30px;text-align:center;transition:transform .2s}.grid div:hover,.grid div.hv{transform:scale(1.07)}
+.grid small{font-size:11px;color:var(--mu);padding:0 4px}
+.msg{padding:10px 12px;border-radius:16px;margin:6px 0;max-width:85%;white-space:pre-wrap;animation:pg .3s}
+.me{background:var(--g);color:#fff;margin-left:auto}.bot{background:var(--card)}
+.tg{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--bd)}.tg input{width:auto}
+#mo{position:fixed;inset:0;z-index:60;background:#0008;display:none;align-items:flex-end;justify-content:center}
+#mo.on{display:flex}#sheet{background:var(--bg);width:100%;max-width:520px;border-radius:26px 26px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px));animation:sh .35s cubic-bezier(.2,.8,.2,1);max-height:85%;overflow:auto}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--bd)}.kv span:first-child{color:var(--mu)}
+#toast{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:#14301f;color:#fff;padding:10px 16px;border-radius:99px;z-index:99;opacity:0;transition:.3s;pointer-events:none}#toast.on{opacity:1}
+</style></head><body>
+<div id="splash"><i class="bub" style="left:15%;bottom:0;width:30px;height:30px"></i><i class="bub" style="left:70%;bottom:0;width:50px;height:50px;animation-delay:1.5s"></i><i class="bub" style="left:45%;bottom:0;width:20px;height:20px;animation-delay:3s"></i>
+<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#fff"/><path d="M50 78C30 66 24 44 38 32c6-5 12-3 12 3 0-6 6-8 12-3 14 12 8 34-12 46z" fill="#2e9e5b"/><path d="M50 35c0-10 4-16 12-18-1 8-5 14-12 18z" fill="#ff8a3d"/></svg><h1>Baraka</h1><p>Ulashamiz · Делимся · Share</p></div>
+<div id="app"><main id="v"></main><nav id="nav" style="display:none"></nav></div>
+<div id="mo"><div id="sheet"></div></div><div id="toast"></div>
+<script>
+const D={
+tag:["Isrofga qarshi — ehtiyojmandlarga ulashing","Против расточительства — делитесь с нуждающимися","Fight food waste — share with those in need"],
+login:["Profilga kirish","Войти","Log in"],reg:["Ro‘yxatdan o‘tish","Регистрация","Sign up"],
+fn:["Ism","Имя","First name"],ln:["Familiya","Фамилия","Last name"],ph:["Telefon: +998 90 123 45 67","Телефон: +998 90 123 45 67","Phone: +998 90 123 45 67"],em:["E-mail","E-mail","Email"],
+un:["Foydalanuvchi nomi (kichik harf)","Имя пользователя (строчные)","Username (lowercase)"],pw:["Parol","Пароль","Password"],
+e1:["Foydalanuvchi nomi va parolni kiriting","Введите имя пользователя и пароль","Enter username and password"],e2:["Barcha maydonlarni to‘ldiring","Заполните все поля","Fill in all fields"],
+e3:["Telefon raqami noto‘g‘ri","Неверный телефон","Invalid phone"],e4:["E-mail noto‘g‘ri","Неверный e-mail","Invalid email"],e5:["Parol kamida 6 belgi bo‘lsin","Пароль минимум 6 символов","Password: at least 6 characters"],
+e6:["Bu nom band","Имя занято","Username taken"],e7:["Foydalanuvchi nomi yoki parol xato","Неверное имя или пароль","Wrong username or password"],welcome:["Xush kelibsiz","Добро пожаловать","Welcome"],
+home:["Bosh sahifa","Главная","Home"],add:["Qo‘shish","Добавить","Add"],ai:["AI","ИИ","AI"],me:["Profil","Профиль","Profile"],set:["Sozlamalar","Настройки","Settings"],
+all:["Hammasi","Все","All"],c_food:["Taom","Еда","Meals"],c_bakery:["Non","Хлеб","Bakery"],c_fruit:["Meva-sabzavot","Овощи-фрукты","Fruit & veg"],c_dairy:["Sut","Молочное","Dairy"],c_other:["Boshqa","Другое","Other"],
+take:["Olaman","Беру","Take"],reserved:["Band qilindi","Забронировано","Reserved"],det:["Batafsil","Подробнее","Details"],contact:["Bog‘lanish","Связаться","Contact"],close:["Yopish","Закрыть","Close"],
+posted:["E’lon vaqti","Время объявления","Posted at"],by:["Kim tomonidan","Автор","Posted by"],addr:["Manzil","Адрес","Address"],qty:["Miqdori","Количество","Quantity"],until:["Yaroqlilik / olib ketish","Срок / забрать до","Valid until / pickup"],phone:["Telefon","Телефон","Phone"],
+anonL:["Anonim","Аноним","Anonymous"],hid:["Yashirin","Скрыто","Hidden"],none:["E’lon yo‘q","Нет объявлений","No listings"],
+addT:["Ortib qolgan oziq-ovqat","Лишняя еда","Surplus food"],name:["Nomi (masalan: Osh)","Название (напр.: Плов)","Name (e.g. Pilaf)"],qh:["Miqdori (5 kg, 10 porsiya)","Количество (5 кг, 10 порций)","Quantity (5 kg, 10 portions)"],ah:["Manzil","Адрес","Address"],uh:["Qachongacha yaroqli","До какого времени","Valid until"],
+hn:["Ismimni yashirish","Скрыть моё имя","Hide my name"],hp:["Telefon raqamimni yashirish","Скрыть мой телефон","Hide my phone"],pub:["E’lon qilish","Опубликовать","Publish"],need:["Nomi, miqdori va manzilni kiriting","Укажите название, количество и адрес","Enter name, quantity and address"],
+ok1:["E’lon joylandi ✅","Объявление опубликовано ✅","Listing published ✅"],ok2:["Band qilindi! Egasi bog‘lanadi 🤝","Забронировано! Автор свяжется 🤝","Reserved! The owner will reach out 🤝"],
+hello:["Salom! Ortib qolgan mahsulotdan nima pishirish, qanday saqlash yoki ulashish haqida so‘rang.","Привет! Спросите, что приготовить из остатков, как хранить или поделиться.","Hi! Ask what to cook with leftovers, how to store or share food."],
+q:["Savolingiz...","Ваш вопрос...","Your question..."],on:["Gemini ulangan","Gemini подключён","Gemini connected"],off:["Oddiy rejim — Sozlamalarda kalit kiriting","Простой режим — введите ключ в настройках","Basic mode — add a key in Settings"],fail:["(Gemini’ga ulanib bo‘lmadi, oddiy javob)","(Gemini недоступен, простой ответ)","(Gemini unreachable, basic answer)"],
+tip:["💡 Yaroqli bo‘lsa e’lon qiling; bo‘lmasa kompostga bering. Pishgan ovqatni 2 soatda sovutib, 3–4 kun muzlatgichda saqlang.","💡 Если еда свежая — опубликуйте объявление; иначе — в компост. Готовую еду охладите за 2 часа и храните 3–4 дня в холодильнике.","💡 If still fresh, post a listing; otherwise compost it. Cool cooked food within 2 hours and keep 3–4 days refrigerated."],
+posts:["e’lon","объявл.","posts"],gave:["ulashgan","отдал","shared"],got:["olgan","получил","received"],edit:["Profilni tahrirlash","Редактировать","Edit profile"],share:["Ulashish","Поделиться","Share"],bio:["Bio","О себе","Bio"],bio0:["Isrofga qarshi kurashchi 🌱","Борец с расточительством 🌱","Food waste fighter 🌱"],
+save:["Saqlash","Сохранить","Save"],cancel:["Bekor qilish","Отмена","Cancel"],saved:["Saqlandi ✅","Сохранено ✅","Saved ✅"],copied:["Nusxalandi","Скопировано","Copied"],
+lang:["Til","Язык","Language"],theme:["Mavzu","Тема","Theme"],auto:["Avto","Авто","Auto"],light:["Yorug‘","Светлая","Light"],dark:["Qorong‘i","Тёмная","Dark"],
+anon:["Anonim rejim (ism va familiya yashirinadi)","Анонимный режим (имя скрыто)","Anonymous mode (name hidden)"],anm:["Anonim ism (masalan: Mehribon)","Псевдоним (напр.: Добрый)","Alias (e.g. Kind)"],showph:["Yangi e’lonlarda raqamim ko‘rinsin","Показывать телефон в новых объявлениях","Show my phone in new listings"],
+key:["Gemini AI kaliti","Ключ Gemini AI","Gemini AI key"],keyn:["Kalit faqat shu qurilmada saqlanadi.","Ключ хранится только на устройстве.","Key is stored on this device only."],out:["Chiqish","Выйти","Log out"],cr:["Bandni bekor qilish","Отменить бронь","Cancel reservation"],crOk:["Band bekor qilindi","Бронь отменена","Reservation canceled"],shn:["Ismim e’londa ko‘rinsin","Показывать моё имя","Show my name"],shp:["Raqamim e’londa ko‘rinsin","Показывать мой телефон","Show my phone"],back:["Orqaga","Назад","Back"],yname:["Ism familiya","Имя и фамилия","Full name"],yph:["Telefon raqam","Номер телефона","Phone number"]};
+const LI={uz:0,ru:1,en:2},CAT={food:"🍲",bakery:"🥖",fruit:"🥕",dairy:"🥛",other:"📦"},N=Date.now();
+let S={users:[],posts:[{id:1,u:"ariston",t:"Plov / Плов / Pilaf",c:"food",q:"10",a:"Chilonzor, 7",n:"21:00",nm:"Ariston oshxonasi",ph:"+998901112233",ts:N-36e5,hn:0,hp:0,taken:0},{id:2,u:"nonvoy",t:"Non / Хлеб / Bread",c:"bakery",q:"15",a:"Yunusobod",n:"20:00",nm:"Nonvoy Aka",ph:"+998902223344",ts:N-72e5,hn:0,hp:1,taken:0},{id:3,u:"market",t:"Pomidor / Помидоры",c:"fruit",q:"5 kg",a:"Mirzo Ulug‘bek",n:"—",nm:"Market",ph:"+998903334455",ts:N-108e5,hn:1,hp:0,taken:0}],me:null,lang:"uz",key:"",anon:false,anonName:"",showPhone:true,theme:"auto"};
+let tab="home",filt="all",chat=[],mode="login";
+try{const d=JSON.parse(localStorage.getItem("baraka"));if(d)S=Object.assign(S,d)}catch(e){}
+const save=()=>{try{localStorage.setItem("baraka",JSON.stringify(S))}catch(e){}window.onSave&&window.onSave()};
+const $=s=>document.querySelector(s),t=k=>(D[k]||[k])[LI[S.lang]||0];
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const toast=m=>{const e=$("#toast");e.textContent=m;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),2400)};
+async function hash(s){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){return btoa(s)}}
+const me=()=>S.users.find(u=>u.un===S.me),dn=u=>u.fn+" "+u.ln+(S.anon?" 🕶":"");
+const fmt=ts=>ts?new Date(ts).toLocaleString({uz:"uz-UZ",ru:"ru-RU",en:"en-GB"}[S.lang],{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"}):"—";
+function theme(){document.documentElement.dataset.theme=S.theme==="auto"?"":S.theme;document.documentElement.lang=S.lang}
+function start(){theme();S.me&&me()?shell():authView()}
+setTimeout(()=>{$("#splash").classList.add("hide");start()},2600);
+document.addEventListener("touchmove",e=>{const p=e.touches[0],el=document.elementFromPoint(p.clientX,p.clientY)?.closest(".card,nav button,.grid div,button");document.querySelectorAll(".hv").forEach(x=>x!==el&&x.classList.remove("hv"));el&&el.classList.add("hv")},{passive:true});
+document.addEventListener("touchend",()=>setTimeout(()=>document.querySelectorAll(".hv").forEach(x=>x.classList.remove("hv")),250));
+$("#mo").onclick=e=>{if(e.target.id==="mo")$("#mo").classList.remove("on")};
+
+function authView(){$("#nav").style.display="none";const reg=mode==="reg";
+$("#v").innerHTML=`<div style="text-align:center;margin:20px 0"><h2 style="color:var(--g);font-size:34px;margin:0">Baraka</h2><div class="mu">${t("tag")}</div></div>
+<select id="lg"><option value="uz">O‘zbekcha</option><option value="ru">Русский</option><option value="en">English</option></select>
+<div class="tabs"><button class="${reg?"s":""}" id="tl">${t("login")}</button><button class="${reg?"":"s"}" id="tr">${t("reg")}</button></div>
+<div class="card">${reg?`<input id="fn" placeholder="${t("fn")}"><input id="ln" placeholder="${t("ln")}"><input id="ph" type="tel" placeholder="${t("ph")}"><input id="em" type="email" placeholder="${t("em")}">`:""}
+<input id="un" placeholder="${t("un")}" autocapitalize="none"><input id="pw" type="password" placeholder="${t("pw")}"><div class="err" id="er"></div><button class="w" id="go">${reg?t("reg"):t("login")}</button></div>`;
+$("#lg").value=S.lang;$("#lg").onchange=e=>{S.lang=e.target.value;save();theme();authView()};
+$("#tl").onclick=()=>{mode="login";authView()};$("#tr").onclick=()=>{mode="reg";authView()};
+$("#un").oninput=e=>{e.target.value=e.target.value.toLowerCase().replace(/[^a-z0-9_.]/g,"")};
+$("#go").onclick=async()=>{const v=i=>($("#"+i)?.value||"").trim(),er=m=>$("#er").textContent=t(m),un=v("un"),pw=$("#pw").value;if(!un||!pw)return er("e1");
+if(reg){const fn=v("fn"),ln=v("ln"),ph=v("ph"),em=v("em");if(!fn||!ln||!ph||!em)return er("e2");if(!/^\+?[0-9 ()-]{9,16}$/.test(ph))return er("e3");if(!/^\S+@\S+\.\S+$/.test(em))return er("e4");if(pw.length<6)return er("e5");if(S.users.some(u=>u.un===un))return er("e6");
+S.users.push({fn,ln,ph,em,un,pw:await hash(pw),bio:""});S.me=un;toast(t("welcome")+", "+fn+"!")}
+else{const u=S.users.find(x=>x.un===un);if(!u||u.pw!==await hash(pw))return er("e7");S.me=un}
+save();tab="home";shell()}}
+
+function shell(){const n=$("#nav");n.style.display="flex";
+const I={home:'<path d="M3 11l9-8 9 8v10H3z"/>',add:'<circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/>',ai:'<path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',set:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>'};
+n.innerHTML=["home","add","ai","me","set"].map(k=>`<button data-k="${k}" class="${tab===k?"on":""}"><svg viewBox="0 0 24 24">${I[k]}</svg>${t(k)}</button>`).join("");
+n.querySelectorAll("button").forEach(b=>b.onclick=()=>{tab=b.dataset.k;shell()});
+const v=$("#v");v.style.animation="none";v.offsetWidth;v.style.animation="";({home:home2,add:add2,ai,me:prof,set:sett})[tab]()}
+
+function home(){const l=S.posts.filter(p=>filt==="all"||p.c===filt);
+$("#v").innerHTML=`<h2>🌿 ${t("home")}</h2><div class="chips">${["all",...Object.keys(CAT)].map(c=>`<button class="${filt===c?"":"s"}" data-c="${c}">${c==="all"?"":CAT[c]+" "}${c==="all"?t("all"):t("c_"+c)}</button>`).join("")}</div>`+
+(l.length?l.map(p=>`<div class="card"><div class="row sp"><b>${CAT[p.c]} ${esc(p.t)}</b><span class="chip">${esc(p.q)}</span></div><div class="mu">📍 ${esc(p.a)}</div><div class="mu">🕒 ${fmt(p.ts)}</div>
+<div class="row" style="margin-top:8px"><button class="s" style="flex:1" data-d="${p.id}">${t("det")}</button><button style="flex:1" data-id="${p.id}" ${p.taken?"disabled style='opacity:.5;flex:1'":""}>${p.taken?t("reserved"):t("take")}</button></div></div>`).join(""):`<p class="mu">${t("none")}</p>`);
+document.querySelectorAll(".chips button").forEach(b=>b.onclick=()=>{filt=b.dataset.c;home()});
+document.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>reserve(b.dataset.id));
+document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>modal(S.posts.find(x=>x.id==b.dataset.d)))}
+function reserve(id){const p=S.posts.find(x=>x.id==id);p.taken=1;const u=me();u.got=(u.got||0)+1;save();toast(t("ok2"));$("#mo").classList.remove("on");home()}
+function modal(p){const nm=p.hn?t("anonL"):p.nm||p.by,ph=p.hp?t("hid"):p.ph||"—",kv=(a,b)=>`<div class="kv"><span>${a}</span><b style="text-align:right">${esc(b)}</b></div>`;
+$("#sheet").innerHTML=`<h2>${CAT[p.c]} ${esc(p.t)}</h2>${kv(t("qty"),p.q)}${kv(t("addr"),p.a)}${kv(t("until"),p.n||"—")}${kv(t("posted"),fmt(p.ts))}${kv(t("by"),nm)}${kv(t("phone"),ph)}
+<div class="row" style="margin-top:14px">${!p.hp&&p.ph?`<a class="btn" style="flex:1" href="tel:${esc(p.ph)}">📞 ${t("contact")}</a>`:`<button style="flex:1" id="ct">💬 ${t("contact")}</button>`}<button class="s" style="flex:1" id="cl">${t("close")}</button></div>`;
+$("#mo").classList.add("on");$("#cl").onclick=()=>$("#mo").classList.remove("on");const c=$("#ct");if(c)c.onclick=()=>reserve(p.id)}
+
+function add(){const u=me();$("#v").innerHTML=`<h2>➕ ${t("addT")}</h2><div class="card"><input id="t" placeholder="${t("name")}"><select id="c">${Object.keys(CAT).map(c=>`<option value="${c}">${CAT[c]} ${t("c_"+c)}</option>`).join("")}</select><input id="q" placeholder="${t("qh")}"><input id="a" placeholder="${t("ah")}"><input id="n" placeholder="${t("uh")}">
+<div class="tg"><span>${t("hn")}</span><input type="checkbox" id="hn" ${S.anon?"checked":""}></div><div class="tg"><span>${t("hp")}</span><input type="checkbox" id="hp" ${S.showPhone?"":"checked"}></div><div class="err" id="er"></div><button class="w" id="ok">${t("pub")}</button></div>`;
+$("#ok").onclick=()=>{const v=i=>$("#"+i).value.trim();if(!v("t")||!v("q")||!v("a"))return $("#er").textContent=t("need");
+S.posts.unshift({id:Date.now(),u:u.un,t:v("t"),c:v("c"),q:v("q"),a:v("a"),n:v("n"),nm:u.fn+" "+u.ln,ph:u.ph,ts:Date.now(),hn:$("#hn").checked?1:0,hp:$("#hp").checked?1:0,taken:0});u.given=(u.given||0)+1;save();toast(t("ok1"));tab="home";shell()}}
+
+function ai(){$("#v").innerHTML=`<h2>✨ ${t("ai")}</h2><div id="ch"></div><div class="row"><input id="m" placeholder="${t("q")}"><button id="snd" style="margin-top:5px">➤</button></div><div class="mu">${S.key?t("on"):t("off")}</div>`;
+const draw=()=>{$("#ch").innerHTML=(chat.length?chat:[{r:"bot",x:t("hello")}]).map(m=>`<div class="msg ${m.r}">${esc(m.x)}</div>`).join("")};draw();
+const go=async()=>{const q=$("#m").value.trim();if(!q)return;$("#m").value="";chat.push({r:"me",x:q},{r:"bot",x:"..."});draw();let a;
+if(S.key){try{const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key="+encodeURIComponent(S.key),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:"You are the helper of Baraka, a food-waste app. Answer briefly in language code '"+S.lang+"'. Question: "+q}]}]})});a=(await r.json()).candidates?.[0]?.content?.parts?.[0]?.text}catch(e){}}
+if(!a)a=t("tip")+(S.key?"\n"+t("fail"):"");chat[chat.length-1].x=a;draw()};
+$("#snd").onclick=go;$("#m").onkeydown=e=>{if(e.key==="Enter")go()}}
+
+function prof(){const u=me(),mine=S.posts.filter(p=>p.u===u.un);
+$("#v").innerHTML=`<div class="row"><div class="av"><div>${esc((u.fn[0]+u.ln[0]).slice(0,2)).toUpperCase()}</div></div><div class="st"><div><b>${mine.length}</b><span class="mu">${t("posts")}</span></div><div><b>${u.given||0}</b><span class="mu">${t("gave")}</span></div><div><b>${u.got||0}</b><span class="mu">${t("got")}</span></div></div></div>
+<div style="margin:10px 0"><b>${esc(dn(u))}</b><div class="mu">@${esc(u.un)}</div><div class="mu">📍 ${esc(u.ad||"—")}</div><div>${esc(u.bio||t("bio0"))}</div></div>
+<div class="row"><button class="s" style="flex:1" id="ed">${t("edit")}</button><button class="s" style="flex:1" id="shr">${t("share")}</button></div>
+<div class="grid">${mine.map(p=>`<div>${emo(p)}<small>${esc(p.t)}</small></div>`).join("")}</div>`;
+$("#shr").onclick=()=>{navigator.clipboard?.writeText("@"+u.un+" — Baraka").then(()=>toast(t("copied")),()=>toast("@"+u.un))};
+$("#ed").onclick=()=>{$("#v").innerHTML=`<h2>${t("edit")}</h2><div class="card"><input id="fn" value="${esc(u.fn)}"><input id="ln" value="${esc(u.ln)}"><input id="ph" value="${esc(u.ph)}"><textarea id="bio" rows="3" placeholder="${t("bio")}">${esc(u.bio||"")}</textarea><button class="w" id="sv">${t("save")}</button><button class="w s" id="cn">${t("cancel")}</button></div>`;
+$("#cn").onclick=prof;$("#sv").onclick=()=>{u.fn=$("#fn").value.trim()||u.fn;u.ln=$("#ln").value.trim()||u.ln;u.ph=$("#ph").value.trim()||u.ph;u.bio=$("#bio").value.trim();save();toast(t("saved"));prof()}}}
+
+function sett(){const u=me();
+$("#v").innerHTML=`<h2>⚙️ ${t("set")}</h2><div class="card"><b>${t("lang")}</b><select id="lg"><option value="uz">O‘zbekcha</option><option value="ru">Русский</option><option value="en">English</option></select><b>${t("theme")}</b><select id="th"><option value="auto">${t("auto")}</option><option value="light">${t("light")}</option><option value="dark">${t("dark")}</option></select></div>
+<div class="card"><div class="tg"><span>${t("anon")}</span><input type="checkbox" id="an" ${S.anon?"checked":""}></div><input id="anm" placeholder="${t("anm")}" value="${esc(S.anonName)}"><div class="tg"><span>${t("showph")}</span><input type="checkbox" id="sp" ${S.showPhone?"checked":""}></div><div class="mu">${t("phone")}: ${esc(u.ph)}</div></div>
+<div class="card"><b>${t("key")}</b><input id="ky" type="password" value="${esc(S.key)}"><div class="mu">${t("keyn")}</div></div>
+<button class="w" id="sv">${t("save")}</button><button class="w s" id="lo">${t("out")}</button>`;
+$("#lg").value=S.lang;$("#th").value=S.theme;
+$("#lg").onchange=e=>{S.lang=e.target.value;save();theme();shell()};$("#th").onchange=e=>{S.theme=e.target.value;save();theme()};
+$("#sv").onclick=()=>{S.anon=$("#an").checked;me().anon=S.anon;S.anonName=$("#anm").value.trim();S.showPhone=$("#sp").checked;S.key=$("#ky").value.trim();save();toast(t("saved"));shell()};
+$("#lo").onclick=()=>{SS=null;sbSave();S.me=null;S.users=[];S.posts=[];save();mode="login";authView()}}
+const KW=[[/plov|(^|\s)osh|палов|плов|pilaf|lag.?mon|sho.?rva|суп|soup|manti|мант|somsa|самс/i,"🍛"],[/non|хлеб|bread|bulk|булоч|patir|лепёш/i,"🍞"],[/pomidor|помидор|tomato/i,"🍅"],[/bodring|огурц|cucumb/i,"🥒"],[/sabzi|морков|carrot/i,"🥕"],[/kartoshka|картоф|potato/i,"🥔"],[/olma|яблок|apple/i,"🍎"],[/banan|банан/i,"🍌"],[/uzum|виноград|grape/i,"🍇"],[/qovun|дын|melon/i,"🍈"],[/tarvuz|арбуз/i,"🍉"],[/sut|молок|milk/i,"🥛"],[/qatiq|йогурт|yogurt|kefir|кефир|tvorog|творог/i,"🥣"],[/pishloq|сыр|cheese/i,"🧀"],[/tuxum|яйц|egg/i,"🥚"],[/go.?sht|мяс|meat|kolbasa|колбас/i,"🍖"],[/tovuq|кур|chicken/i,"🍗"],[/baliq|рыб|fish/i,"🐟"],[/pizza|пицц/i,"🍕"],[/burger|бургер/i,"🍔"],[/tort|торт|cake|pirog|пирож|pechen|печень|cookie/i,"🍰"],[/guruch|(^|\s)рис|rice/i,"🍚"],[/makaron|макарон|pasta/i,"🍝"],[/limon|лимон|lemon/i,"🍋"],[/konfet|конфет|candy|sweet/i,"🍬"],[/choy|(^|\s)чай|tea/i,"🍵"],[/(^|\s)sok|сок|juice/i,"🧃"]];
+const emo=p=>(KW.find(k=>k[0].test(p.t))||[0,CAT[p.c]])[1];
+const pic=p=>{const h=[...p.t].reduce((a,c)=>a+c.charCodeAt(0),0)%360;return `<div class="pic" style="background:linear-gradient(135deg,hsl(${h} 75% 88%),hsl(${(h+50)%360} 70% 76%))">${emo(p)}</div>`};
+const who0=p=>(p.hn?"":`<div><a data-u="${esc(p.u)}" style="color:var(--g);font-weight:600;cursor:pointer">👤 ${esc(p.nm||p.by||p.u)}</a></div>`)+(p.hp||!p.ph?"":`<div class="mu">📞 ${esc(p.ph)}</div>`);
+const mineR=p=>p.taken&&(p.rb===S.me||!p.rb);
+function rsv(id){const p=S.posts.find(x=>x.id==id);if(p.taken)return;p.taken=1;p.rb=S.me;const u=me();u.got=(u.got||0)+1;save();toast(t("ok2"));$("#mo").classList.remove("on");goCur()}
+function unrsv(id){const p=S.posts.find(x=>x.id==id);p.taken=0;p.rb=null;const u=me();u.got=Math.max(0,(u.got||0)-1);save();toast(t("crOk"));$("#mo").classList.remove("on");goCur()}
+function act(p){return !p.taken?`<button style="flex:1" data-id="${p.id}">${t("take")}</button>`:mineR(p)?`<button class="s" style="flex:1" data-x="${p.id}">${t("cr")}</button>`:`<button disabled style="flex:1;opacity:.5">${t("reserved")}</button>`}
+function home2(){cur=home2;const l=S.posts.filter(p=>filt==="all"||p.c===filt);
+$("#v").innerHTML=`<h2>🌿 ${t("home")}</h2><div class="chips">${["all",...Object.keys(CAT)].map(c=>`<button class="${filt===c?"":"s"}" data-c="${c}">${c==="all"?"":CAT[c]+" "}${c==="all"?t("all"):t("c_"+c)}</button>`).join("")}</div>`+(l.length?l.map(p=>`<div class="card">${pic(p)}<div class="row sp"><b>${esc(p.t)}</b><span class="chip">${esc(p.q)}</span></div>${who(p)}<div class="mu">📍 ${esc(p.a)}</div><div class="mu">🕒 ${fmt(p.ts)}</div><div class="row" style="margin-top:8px"><button class="s" style="flex:1" data-d="${p.id}">${t("det")}</button>${act(p)}</div></div>`).join(""):`<p class="mu">${t("none")}</p>`);
+document.querySelectorAll(".chips button").forEach(b=>b.onclick=()=>{filt=b.dataset.c;home2()});
+document.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>rsv(b.dataset.id));
+document.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>unrsv(b.dataset.x));
+document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>modal2(S.posts.find(x=>x.id==b.dataset.d)));
+document.querySelectorAll("[data-u]").forEach(a=>a.onclick=()=>otherProf(a.dataset.u))}
+function modal2(p){const kv=(a,b)=>`<div class="kv"><span>${a}</span><b style="text-align:right">${esc(b)}</b></div>`;
+const call=!p.hp&&p.ph?`<a class="btn" style="flex:1" href="tel:${esc(p.ph)}">📞 ${t("contact")}</a>`:`<button style="flex:1" id="ct">💬 ${t("contact")}</button>`;
+$("#sheet").innerHTML=`${pic(p)}<h2>${esc(p.t)}</h2>${kv(t("qty"),p.q)}${kv(t("addr"),p.a)}${kv(t("until"),p.n||"—")}${kv(t("posted"),fmt(p.ts))}${p.hn?"":kv(t("by"),p.nm||p.by||p.u)}${p.hp||!p.ph?"":kv(t("phone"),p.ph)}
+<div class="row" style="margin-top:14px">${call}${act(p)}</div><button class="s w" id="cl">${t("close")}</button>`;
+$("#mo").classList.add("on");$("#cl").onclick=()=>$("#mo").classList.remove("on");
+const c=$("#ct");if(c)c.onclick=()=>p.taken?toast(t("reserved")):rsv(p.id);
+$("#sheet").querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>rsv(p.id));$("#sheet").querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>unrsv(p.id))}
+function otherProf(un){if(un===S.me){tab="me";return shell()}
+const reg=S.users.find(x=>x.un===un),ps=S.posts.filter(p=>p.u===un&&!p.hn),nm=reg?(reg.anon?"":reg.fn+" "+reg.ln):(ps[0]?.nm||"");
+$("#v").innerHTML=`<button class="s" id="bk">← ${t("back")}</button><div class="row" style="margin-top:14px"><div class="av"><div>${esc((nm||un).slice(0,2)).toUpperCase()}</div></div><div class="st"><div><b>${ps.length}</b><span class="mu">${t("posts")}</span></div><div><b>${reg?.given||ps.length}</b><span class="mu">${t("gave")}</span></div><div><b>${reg?.got||0}</b><span class="mu">${t("got")}</span></div></div></div><div style="margin:10px 0">${nm?`<b>${esc(nm)}</b>`:""}<div class="mu">@${esc(un)}</div><div>${esc(reg?.bio||t("bio0"))}</div></div><div class="grid">${ps.map(p=>`<div>${emo(p)}<small>${esc(p.t)}</small></div>`).join("")}</div>`;
+$("#bk").onclick=home2}
+function add2(){const u=me();$("#v").innerHTML=`<h2>➕ ${t("addT")}</h2><div class="card"><input id="t" placeholder="${t("name")}"><select id="c">${Object.keys(CAT).map(c=>`<option value="${c}">${CAT[c]} ${t("c_"+c)}</option>`).join("")}</select><input id="q" placeholder="${t("qh")}"><input id="a" placeholder="${t("ah")}"><input id="n" placeholder="${t("uh")}">
+<input id="nm" value="${esc(u.fn+" "+u.ln)}" placeholder="${t("yname")}"><input id="ph" type="tel" value="${esc(u.ph)}" placeholder="${t("yph")}">
+<div class="tg"><span>${t("shn")}</span><input type="checkbox" id="sn" ${S.anon?"":"checked"}></div><div class="tg"><span>${t("shp")}</span><input type="checkbox" id="sp2" ${S.showPhone?"checked":""}></div><div class="err" id="er"></div><button class="w" id="ok">${t("pub")}</button></div>`;
+$("#ok").onclick=()=>{const v=i=>$("#"+i).value.trim();if(!v("t")||!v("q")||!v("a"))return $("#er").textContent=t("need");
+S.posts.unshift({id:Date.now(),u:u.un,t:v("t"),c:v("c"),q:v("q"),a:v("a"),n:v("n"),nm:v("nm")||u.fn+" "+u.ln,ph:v("ph")||u.ph,ts:Date.now(),hn:$("#sn").checked?0:1,hp:$("#sp2").checked?0:1,taken:0,rb:null});u.given=(u.given||0)+1;save();toast(t("ok1"));tab="home";shell()}}
+var cur,showL=false,lastU;const goCur=()=>(cur||home2)();
+const circ=(p,sz=40)=>p.hn?`<div class="av" style="width:${sz}px;height:${sz}px;padding:2px"><div style="font-size:${sz*.45}px">👤</div></div>`:`<div class="av" data-u="${esc(p.u)}" style="width:${sz}px;height:${sz}px;padding:2px;cursor:pointer"><div style="font-size:${sz*.38}px">${esc((p.nm||p.u).split(" ").map(w=>w[0]).join("").slice(0,2)).toUpperCase()}</div></div>`;
+const who=p=>`<div class="row" style="margin:8px 0">${circ(p)}<div>${p.hn?"":`<div style="font-weight:600">${esc(p.nm||p.u)}</div>`}${p.hp||!p.ph?"":`<div class="mu">📞 ${esc(p.ph)}</div>`}</div></div>`;
+const cardH0=p=>`<div class="card">${pic(p)}<div class="row sp"><b>${esc(p.t)}</b><span class="chip">${esc(p.q)}</span></div>${who(p)}<div class="mu">📍 ${esc(p.a)}</div><div class="mu">🕒 ${fmt(p.ts)}</div><div class="row" style="margin-top:8px"><button class="s" style="flex:1" data-d="${p.id}">${t("det")}</button>${act(p)}</div></div>`;
+function otherProf(un){if(un===S.me){tab="me";return shell()}if(un!==lastU)showL=false;lastU=un;cur=()=>otherProf(un);
+const reg=S.users.find(x=>x.un===un),all=S.posts.filter(p=>p.u===un),ps=all.filter(p=>!p.hn),nm=reg?(reg.anon?"":reg.fn+" "+reg.ln):(ps[0]?.nm||""),got=S.posts.filter(p=>p.rb===un).length;
+$("#v").innerHTML=`<button class="s" id="bk">← ${t("back")}</button><div class="row" style="margin-top:14px"><div class="av"><div>${nm?esc(nm.split(" ").map(w=>w[0]).join("").slice(0,2)).toUpperCase():"👤"}</div></div><div class="st"><div data-l style="cursor:pointer"><b>${all.length}</b><span class="mu">${t("posts")}</span></div><div><b>${all.length}</b><span class="mu">${t("gave")}</span></div><div><b>${got}</b><span class="mu">${t("got")}</span></div></div></div><div style="margin:10px 0">${nm?`<b>${esc(nm)}</b><div class="mu">@${esc(un)}</div>`:""}<div>${esc(reg?.bio||t("bio0"))}</div></div>${showL?'<div class="g2">'+ps.map(cardH).join("")+'</div>':`<div class="grid">${ps.map(p=>`<div data-l>${emo(p)}<small>${esc(p.t)}</small></div>`).join("")}</div>`}`;
+$("#bk").onclick=home2;document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{showL=!showL;otherProf(un)});
+document.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>rsv(b.dataset.id));document.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>unrsv(b.dataset.x));document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>modal2(S.posts.find(x=>x.id==b.dataset.d)))}
+Object.assign(D,{taxi:["Taksi","Такси","Taxi"],taxiT:["Taksi xizmati","Служба такси","Taxi service"],taxiGo:["Taksi chaqirish","Вызвать такси","Call a taxi"],order:["Buyurtma berish","Заказать","Place order"],ordered:["Buyurtma qabul qilindi 🚕","Заказ принят 🚕","Order placed 🚕"],demo:["Demo: haqiqiy haydovchilar hali ulanmagan.","Демо: реальные водители не подключены.","Demo: real drivers are not connected yet."],sum:["so‘m","сум","UZS"],tf_eco:["Ekonom","Эконом","Economy"],tf_com:["Komfort","Комфорт","Comfort"],tf_cargo:["Yuk","Грузовой","Cargo"],s0:["Haydovchi qidirilmoqda…","Ищем водителя…","Finding a driver…"],s1:["Haydovchi topildi","Водитель найден","Driver found"],s2:["Yo‘lda","В пути","On the way"],s3:["Yetkazildi ✅","Доставлено ✅","Delivered ✅"],s_c:["Bekor qilindi","Отменено","Cancelled"],delT:["Yetkazib berish kerak","Нужна доставка","To deliver"],delN:["Hozircha yetkazib beriladigan band e’lon yo‘q.","Пока нет брони для доставки.","No reserved listings to deliver yet."],myOrd:["Buyurtmalarim","Мои заказы","My orders"],manT:["Boshqa manzilga taksi","Такси на другой адрес","Taxi to another address"],from:["Qayerdan","Откуда","From"],to:["Qayerga","Куда","To"],bk:["Band qilgan","Забронировал","Reserved by"],u_por:["porsiya","порц.","portion(s)"],u_pcs:["dona","шт","pcs"],u_kg:["kg","кг","kg"],u_l:["litr","л","L"],av:["Viloyat","Область","Region"],a_t:["Tuman (masalan: Chiroqchi)","Район (напр.: Чиракчи)","District (e.g. Chiroqchi)"],a_q:["Qishloq / mahalla (masalan: Mehnatobod)","Село / махалля (напр.: Мехнатобод)","Village / neighborhood (e.g. Mehnatobod)"],a_h:["Uy raqami (masalan: 88)","Номер дома (напр.: 88)","House number (e.g. 88)"],hf:["{}-uy","д. {}","house {}"],addrT:["Uy manzilim","Мой адрес","My home address"],addrN:["Aniq manzilni kiriting — yetkazib berish shu manzilga qilinadi.","Укажите точный адрес — доставка будет по нему.","Enter your exact address — deliveries go there."],chg:["Manzilni o‘zgartirish","Изменить адрес","Change address"],auto2:["Profilingizdan avtomatik qo‘shiladi:","Добавится из профиля:","Added automatically from your profile:"],anon:["Anonim rejim","Анонимный режим","Anonymous mode"],anonSub:["Yoqilsa, ism va familiyam e’lon va band qilishda ko‘rinmaydi","Имя и фамилия скрыты в объявлениях и брони","Your name is hidden in listings and reservations"],showph:["Raqamim e’lonlarda ko‘rinsin","Показывать телефон в объявлениях","Show my phone in listings"],qh:["Miqdori","Количество","Quantity"]});
+const RG=["Toshkent shahri","Toshkent viloyati","Andijon","Buxoro","Farg‘ona","Jizzax","Qashqadaryo","Navoiy","Namangan","Samarqand","Sirdaryo","Surxondaryo","Xorazm","Qoraqalpog‘iston"];
+const addrHTML=ap=>{ap=ap||{};return `<select id="av"><option value="">${t("av")}</option>${RG.map(r=>`<option ${ap.v===r?"selected":""}>${r}</option>`).join("")}</select><input id="at" placeholder="${t("a_t")}" value="${esc(ap.t)}"><input id="aq" placeholder="${t("a_q")}" value="${esc(ap.q)}"><input id="am" placeholder="${t("a_m")}" value="${esc(ap.m)}"><input id="ah" placeholder="${t("a_h")}" value="${esc(ap.h)}" inputmode="numeric">`};
+const readAddr=()=>{const g=i=>$("#"+i).value.trim(),v=g("av"),tu=g("at"),q=g("aq"),m=g("am"),h=g("ah");if(!v||!tu||!q||!m||!h)return null;return{ad:[v,tu,q,t("mf").replace("{}",m),t("hf").replace("{}",h)].join(", "),ap:{v,t:tu,q,m,h}}};
+const EYE=id=>`<div class="pwb"><input id="${id}" type="password" placeholder="${t("pw")}"><button type="button" class="eye" data-eye="${id}">${EY0}</button></div>`;
+const eyes=()=>document.querySelectorAll("[data-eye]").forEach(b=>b.onclick=()=>{const i=$("#"+b.dataset.eye),s=i.type==="password";i.type=s?"text":"password";b.innerHTML=s?EY1:EY0});
+const qs=p=>p.qn?`${p.qn} ${t("u_"+p.qu)}`:p.q;
+function authView(){$("#nav").style.display="none";const reg=mode==="reg";
+$("#v").innerHTML=`<div style="text-align:center;margin:20px 0"><h2 style="color:var(--g);font-size:34px;margin:0">Baraka</h2><div class="mu">${t("tag")}</div></div><select id="lg"><option value="uz">O‘zbekcha</option><option value="ru">Русский</option><option value="en">English</option></select><div class="tabs"><button class="${reg?"s":""}" id="tl">${t("login")}</button><button class="${reg?"":"s"}" id="tr">${t("reg")}</button></div>
+<div class="card">${reg?`<input id="fn" placeholder="${t("fn")}"><input id="ln" placeholder="${t("ln")}"><input id="ph" type="tel" placeholder="${t("ph")}"><input id="em" type="email" placeholder="${t("em")}"><div class="mu" style="margin-top:8px">🏠 ${t("addrT")}</div>${addrHTML()}`:""}<input id="un" placeholder="${t("un")}" autocapitalize="none">${EYE("pw")}<div class="err" id="er"></div><button class="w" id="go">${reg?t("reg"):t("login")}</button></div>`;
+$("#lg").value=S.lang;$("#lg").onchange=e=>{S.lang=e.target.value;save();theme();authView()};eyes();
+$("#tl").onclick=()=>{mode="login";authView()};$("#tr").onclick=()=>{mode="reg";authView()};$("#un").oninput=e=>{e.target.value=e.target.value.toLowerCase().replace(/[^a-z0-9_.]/g,"")};
+$("#go").onclick=async()=>{const v=i=>($("#"+i)?.value||"").trim(),er=m=>$("#er").textContent=t(m),un=v("un"),pw=$("#pw").value;if(!un||!pw)return er("e1");
+if(reg){const fn=v("fn"),ln=v("ln"),ph=v("ph"),em=v("em"),a=readAddr();if(!fn||!ln||!ph||!em||!a)return er("e2");if(!/^\+?[0-9 ()-]{9,16}$/.test(ph))return er("e3");if(!/^\S+@\S+\.\S+$/.test(em))return er("e4");if(pw.length<6)return er("e5");if(S.users.some(u=>u.un===un))return er("e6");S.users.push({fn,ln,ph,em,un,pw:await hash(pw),bio:"",ad:a.ad,ap:a.ap});S.me=un;toast(t("welcome")+", "+fn+"!")}
+else{const u=S.users.find(x=>x.un===un);if(!u||u.pw!==await hash(pw))return er("e7");S.me=un}save();tab="home";shell()}}
+function addrGate(back){const u=me();$("#nav").style.display="none";$("#v").innerHTML=`<h2>🏠 ${t("addrT")}</h2><div class="card"><div class="mu">${t("addrN")}</div>${addrHTML(u.ap)}<div class="err" id="er"></div><button class="w" id="ok">${t("save")}</button>${back?`<button class="w s" id="cn">${t("cancel")}</button>`:""}</div>`;if(back)$("#cn").onclick=back;$("#ok").onclick=()=>{const a=readAddr();if(!a)return $("#er").textContent=t("e2");u.ad=a.ad;u.ap=a.ap;save();toast(t("saved"));shell()}}
+function shell(){const n=$("#nav"),u=me();if(!u)return authView();if(!u.ad)return addrGate();n.style.display="flex";
+const I={home:'<path d="M3 11l9-8 9 8v10H3z"/>',add:'<circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/>',taxi:'<path d="M5 17h14M6 17l1-6h10l1 6M7.5 11l1.5-4h6l1.5 4"/><circle cx="8" cy="17" r="1.5"/><circle cx="16" cy="17" r="1.5"/>',ai:'<path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',set:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>'};
+n.innerHTML=["home","add","taxi","ai","me","set"].map(k=>`<button data-k="${k}" class="${tab===k?"on":""}"><svg viewBox="0 0 24 24">${I[k]}</svg>${t(k)}</button>`).join("");
+n.querySelectorAll("button").forEach(b=>b.onclick=()=>{tab=b.dataset.k;shell()});const v=$("#v");v.style.animation="none";v.offsetWidth;v.style.animation="";({home:home2,add:add2,taxi,ai,me:prof,set:sett})[tab]()}
+const rinfo=p=>p.taken&&p.ri&&p.u===S.me?`<div class="rb">✅ ${t("bk")}: ${p.ri.hn?"":`<b>${esc(p.ri.nm)}</b> · `}📞 ${esc(p.ri.ph)}<br>🏠 ${esc(p.ri.ad)}${mapBox(p.ri)}</div>`:"";
+const txb=p=>p.taken&&p.u===S.me&&p.ri?`<button class="w" data-tx="${p.id}">🚕 ${t("taxiGo")}</button>`:"";
+const cardH=p=>`<div class="li">${who(p)}<div class="card">${pic(p)}<div class="row sp"><b>${esc(p.t)}</b><span class="chip">${esc(qs(p))}</span></div><div class="mu">📍 ${esc(p.a)}</div><div class="mu">🕒 ${fmt(p.ts)}</div>${rinfo(p)}<div class="row" style="margin-top:8px"><button class="s" style="flex:1" data-d="${p.id}">${t("det")}</button>${act(p)}</div>${txb(p)}</div></div>`;
+function goTaxi(id){tab="taxi";shell();openTx(id)}
+function wireH(){const q=s=>document.querySelectorAll(s);q("[data-id]").forEach(b=>b.onclick=()=>rsv(b.dataset.id));q("[data-x]").forEach(b=>b.onclick=()=>unrsv(b.dataset.x));q("[data-d]").forEach(b=>b.onclick=()=>modal2(S.posts.find(x=>x.id==b.dataset.d)));q("[data-u]").forEach(a=>a.onclick=()=>otherProf(a.dataset.u));q("[data-tx]").forEach(b=>b.onclick=()=>goTaxi(b.dataset.tx))}
+function home2(){cur=home2;const l=S.posts.filter(p=>filt==="all"||p.c===filt);$("#v").innerHTML=`<h2>🌿 ${t("home")}</h2><div class="chips">${["all",...Object.keys(CAT)].map(c=>`<button class="${filt===c?"":"s"}" data-c="${c}">${c==="all"?t("all"):CAT[c]+" "+t("c_"+c)}</button>`).join("")}</div>${stories()}`+(l.length?'<div class="g2">'+l.map(cardH).join("")+'</div>':`<p class="mu">${t("none")}</p>`);document.querySelectorAll(".chips button").forEach(b=>b.onclick=()=>{filt=b.dataset.c;home2()});wireH()}
+function rsv(id){const p=S.posts.find(x=>x.id==id),u=me();if(p.taken)return;p.taken=1;p.rb=S.me;p.ri={nm:u.fn+" "+u.ln,ph:u.ph,ad:u.ad||"",hn:S.anon?1:0};u.got=(u.got||0)+1;save();toast(t("ok2"));$("#mo").classList.remove("on");goCur()}
+function unrsv(id){const p=S.posts.find(x=>x.id==id),u=me();p.taken=0;p.rb=null;p.ri=null;u.got=Math.max(0,(u.got||0)-1);save();toast(t("crOk"));$("#mo").classList.remove("on");goCur()}
+function modal2(p){const kv=(a,b)=>b?`<div class="kv"><span>${a}</span><b style="text-align:right">${esc(b)}</b></div>`:"";const call=!p.hp&&p.ph?`<a class="btn" style="flex:1" href="tel:${esc(p.ph)}">📞 ${t("contact")}</a>`:`<button style="flex:1" id="ct">💬 ${t("contact")}</button>`;
+$("#sheet").innerHTML=`${pic(p)}<h2>${esc(p.t)}</h2>${kv(t("qty"),qs(p))}${kv(t("addr"),p.a)}${kv(t("until"),p.n)}${kv(t("posted"),fmt(p.ts))}${p.hn?"":kv(t("by"),p.nm)}${p.hp?"":kv(t("phone"),p.ph)}${rinfo(p)}<div class="row" style="margin-top:14px">${call}${act(p)}</div>${txb(p)}<button class="s w" id="cl">${t("close")}</button>`;
+$("#mo").classList.add("on");$("#cl").onclick=()=>$("#mo").classList.remove("on");const c=$("#ct");if(c)c.onclick=()=>p.taken?toast(t("reserved")):rsv(p.id);const s=$("#sheet");s.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>rsv(p.id));s.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>unrsv(p.id));s.querySelectorAll("[data-tx]").forEach(b=>b.onclick=()=>{$("#mo").classList.remove("on");goTaxi(p.id)})}
+const sw=(id,l,on,sub)=>`<div class="tg"><div><div>${l}</div>${sub?`<div class="mu">${sub}</div>`:""}</div><label class="sw"><input type="checkbox" id="${id}" ${on?"checked":""}><i></i></label></div>`;
+function add2(){const u=me();$("#v").innerHTML=`<h2>➕ ${t("addT")}</h2><div class="card"><input id="t" placeholder="${t("name")}"><select id="c">${Object.keys(CAT).map(c=>`<option value="${c}">${CAT[c]} ${t("c_"+c)}</option>`).join("")}</select><div class="mu">${t("qh")}</div><div class="row"><input id="qn" type="number" min="0" step="any" value="1" inputmode="decimal" style="flex:1"><select id="qu" style="flex:1">${["por","pcs","kg","l"].map(k=>`<option value="${k}">${t("u_"+k)}</option>`).join("")}</select></div><input id="n" placeholder="${t("uh")}">
+<div class="rb"><div class="mu">${t("auto2")}</div>👤 ${esc(u.fn+" "+u.ln)}<br>📞 ${esc(u.ph)}<br>📍 ${esc(u.ad)}</div>${sw("hn",t("hn"),S.anon)}${sw("hp",t("hp"),!S.showPhone)}<div class="err" id="er"></div><button class="w" id="ok">${t("pub")}</button></div>`;
+$("#ok").onclick=()=>{const v=i=>$("#"+i).value.trim(),qn=parseFloat(v("qn"));if(!v("t")||!(qn>0))return $("#er").textContent=t("need");const qu=v("qu");(async()=>{const L=await getLoc();const r=await sbApi("/rest/v1/posts",{m:"POST",h:{Prefer:"return=minimal"},b:{lat:L?L.lat:null,lng:L?L.lng:null,title:v("t"),cat:v("c"),qn,qu,until_txt:v("n"),addr:u.ad,nm:u.fn+" "+u.ln,ph:u.ph,hide_name:$("#hn").checked,hide_phone:$("#hp").checked}});if(!r.ok)return toast(t("e8"));await sbPull();toast(t("ok1"));tab="home";shell()})()}}
+function sett(){const u=me();$("#v").innerHTML=`<h2>⚙️ ${t("set")}</h2><div class="card"><b>${t("lang")}</b><select id="lg"><option value="uz">O‘zbekcha</option><option value="ru">Русский</option><option value="en">English</option></select><b>${t("theme")}</b><select id="th"><option value="auto">${t("auto")}</option><option value="light">${t("light")}</option><option value="dark">${t("dark")}</option></select></div>
+<div class="card">${sw("an","🕶 "+t("anon"),S.anon,t("anonSub"))}${sw("sp","📞 "+t("hidph"),!S.showPhone)}</div><div class="card"><b>🏠 ${t("addrT")}</b><div class="mu">${esc(u.ad)}</div><button class="s w" id="ea">${t("chg")}</button></div>
+<button class="w s" id="lo">${t("out")}</button>`;
+$("#lg").value=S.lang;$("#th").value=S.theme;$("#lg").onchange=e=>{S.lang=e.target.value;save();theme();shell()};$("#th").onchange=e=>{S.theme=e.target.value;save();theme()};
+$("#an").onchange=e=>{S.anon=e.target.checked;u.anon=S.anon;save()};$("#sp").onchange=e=>{S.showPhone=!e.target.checked;save()};$("#ea").onclick=()=>addrGate(()=>shell());
+$("#lo").onclick=()=>{SS=null;sbSave();S.me=null;S.users=[];S.posts=[];save();mode="login";authView()}}
+const TF={eco:[12000,"🚕"],com:[18000,"🚖"],cargo:[25000,"🚚"]},DR=[["Aziz","Chevrolet Cobalt","01 A 123 BC","+998901112233"],["Bobur","Daewoo Nexia","01 B 456 CD","+998902223344"],["Sardor","Chevrolet Damas","01 C 789 EF","+998903334455"]];
+const stg=o=>{if(o.c)return -1;const s=(Date.now()-o.ts)/1e3;return s<5?0:s<12?1:s<25?2:3},price=k=>TF[k][0]/1000+" 000 "+t("sum");
+function mkOrder(from,to,item,tf,pid){(S.orders=S.orders||[]).unshift({id:Date.now(),u:S.me,from,to,item,tf,pid,ts:Date.now()});save()}
+function openTx(pid){const p=S.posts.find(x=>x.id==pid);if(!p||!p.ri)return;$("#sheet").innerHTML=`<h2>🚕 ${t("taxiGo")}</h2><div class="mu">📍 ${esc(p.a)}</div><div class="mu" style="margin-bottom:10px">🏠 ${esc(p.ri.ad)}</div>${Object.keys(TF).map((k,i)=>`<label class="card row" style="cursor:pointer"><input type="radio" name="tf" value="${k}" ${i?"":"checked"} style="width:auto"><span style="font-size:26px">${TF[k][1]}</span><b style="flex:1">${t("tf_"+k)}</b><span class="mu">${price(k)}</span></label>`).join("")}<div class="row"><button style="flex:1" id="cf">${t("order")}</button><button class="s" style="flex:1" id="cl">${t("close")}</button></div><div class="mu" style="margin-top:8px">${t("demo")}</div>`;
+$("#mo").classList.add("on");$("#cl").onclick=()=>$("#mo").classList.remove("on");$("#cf").onclick=()=>{mkOrder(p.a,p.ri.ad,p.t+" · "+qs(p),document.querySelector("input[name=tf]:checked").value,p.id);$("#mo").classList.remove("on");toast(t("ordered"));taxi()}}
+function taxi(){cur=taxi;const u=me(),os=(S.orders||[]).filter(o=>o.u===S.me),busy=new Set(os.filter(o=>!o.c).map(o=>o.pid)),dl=S.posts.filter(p=>p.taken&&p.ri&&(p.u===S.me||p.rb===S.me)&&!busy.has(p.id));
+const oth=p=>p.u===S.me?(p.ri.hn?"":"👤 "+esc(p.ri.nm)+"<br>")+"📞 "+esc(p.ri.ph):(p.hp?"":"📞 "+esc(p.ph||""));
+$("#v").innerHTML=`<h2>🚕 ${t("taxiT")}</h2><div class="mu" style="margin-bottom:10px">${t("demo")}</div>${locCard()}<b>${t("delT")}</b>`+(dl.length?dl.map(p=>`<div class="card"><div class="row"><div style="font-size:34px">${emo(p)}</div><div><b>${esc(p.t)}</b><div class="mu">${esc(qs(p))}</div></div></div><div class="mu" style="margin-top:6px">📍 ${esc(p.a)}<br>🏠 ${esc(p.ri.ad)}<br>${oth(p)}</div>${mapBox(p.u===S.me?p.ri:{lat:p.lat,lng:p.lng},1)}${yg(p)}<button class="w" data-tx="${p.id}">🚕 ${t("taxiGo")}</button></div>`).join(""):`<p class="mu">${t("delN")}</p>`)+
+`<b>${t("myOrd")}</b>`+os.map(o=>{const s=stg(o),d=DR[o.id%3];return `<div class="card"><div class="row sp"><b>${TF[o.tf][1]} ${t("tf_"+o.tf)}</b><span class="chip">${s<0?t("s_c"):t("s"+s)}</span></div><div class="mu">📍 ${esc(o.from)}<br>🏠 ${esc(o.to)}<br>📦 ${esc(o.item)} · ${price(o.tf)}</div>${s<0?"":`<div class="bar"><i style="width:${(s+1)*25}%"></i></div>`}${s>=1&&s<3?`<div class="rb">🚘 ${d[0]} · ${d[1]} · ${d[2]}<br><a href="tel:${d[3]}">📞 ${d[3]}</a></div>`:""}${s>=0&&s<2?`<button class="s w" data-oc="${o.id}">${t("cancel")}</button>`:""}</div>`}).join("")+
+`<div class="card"><b>${t("manT")}</b><input id="mf" placeholder="${t("from")}" value="${esc(u.ad)}"><input id="mt" placeholder="${t("to")}"><select id="mk">${Object.keys(TF).map(k=>`<option value="${k}">${TF[k][1]} ${t("tf_"+k)} — ${price(k)}</option>`).join("")}</select><button class="w" id="mb">${t("order")}</button></div>`;
+document.querySelectorAll("[data-tx]").forEach(b=>b.onclick=()=>openTx(b.dataset.tx));document.querySelectorAll("[data-oc]").forEach(b=>b.onclick=()=>{sbApi("/rest/v1/orders?id=eq."+b.dataset.oc,{m:"PATCH",b:{cancelled:true}}).then(sbPull).then(taxi)});
+$("#mb").onclick=()=>{const f=$("#mf").value.trim(),to=$("#mt").value.trim();if(!f||!to)return toast(t("e2"));mkOrder(f,to,"📦",$("#mk").value,0);toast(t("ordered"));taxi()}}
+setInterval(()=>{if(tab==="taxi"&&me()&&!$("#mo").classList.contains("on")&&document.activeElement.tagName!=="INPUT"&&(S.orders||[]).some(o=>o.u===S.me&&stg(o)>=0&&stg(o)<3))taxi()},3000);
+</script><style>
+input,select,textarea{border:1.5px solid rgba(46,158,91,.4)}input:focus,select:focus,textarea:focus{border-color:#2e9e5b}
+nav{padding:6px 2px}nav button{font-size:10px;padding:6px 0}
+.pwb{position:relative}.pwb input{padding-right:48px}.eye,.eye:hover{position:absolute;right:4px;top:50%;transform:translateY(-50%);background:none;color:var(--tx);padding:8px;box-shadow:none;font-size:18px;filter:none}
+.sw{position:relative;width:52px;height:30px;flex:none;display:block}.sw input,.tg .sw input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;z-index:1;cursor:pointer}.sw i{position:absolute;inset:0;background:#9fb4a6;border-radius:99px;transition:.25s}.sw i::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.25s;box-shadow:0 2px 5px #0004}.sw input:checked+i{background:var(--g)}.sw input:checked+i::after{transform:translateX(22px)}
+.rb{background:#2e9e5b18;border:1px solid #2e9e5b55;border-radius:12px;padding:8px 10px;margin:8px 0;font-size:13px}.bar{height:6px;background:#2e9e5b22;border-radius:9px;margin:8px 0;overflow:hidden}.bar i{display:block;height:100%;background:var(--g);transition:width .6s}
+</style><script>
+Object.assign(D,{copy:["Nusxalash","Копировать","Copy"],call:["Qo‘ng‘iroq","Позвонить","Call"]});
+document.addEventListener("click",e=>{const a=e.target.closest('#sheet a.btn[href^="tel:"]:not([data-real])');if(!a)return;e.preventDefault();const old=$("#cp");if(old){old.remove();return}const n=a.getAttribute("href").slice(4),b=document.createElement("div");b.id="cp";b.className="rb";b.innerHTML=`📞 <b style="user-select:all;font-size:17px">${esc(n)}</b><div class="row" style="margin-top:8px"><button class="s" style="flex:1" id="cc">${t("copy")}</button><a class="btn" style="flex:1" target="_top" href="tel:${esc(n)}" data-real="1">${t("call")}</a></div>`;a.closest(".row").after(b);$("#cc").onclick=()=>{try{navigator.clipboard.writeText(n)}catch(x){}toast(t("copied"))}},true);
+</script><style>
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.g2 .card{margin:0;padding:10px;font-size:13px;min-width:0;overflow-wrap:anywhere}
+.g2 .pic{height:84px;font-size:44px;margin-bottom:8px}
+.g2 .row{flex-wrap:wrap;gap:6px}.g2 .row.sp{align-items:flex-start}
+.g2 .card button{flex:1 1 100%!important;width:100%;padding:9px 6px;font-size:13px}
+.g2 .av{width:30px!important;height:30px!important}.g2 .av div{font-size:12px!important}
+#v>b{display:block;margin:18px 0 8px;font-size:17px}
+.card>b{display:block;margin-bottom:6px}
+.mu{line-height:1.55}
+input[type=radio]{width:20px;height:20px;padding:0;margin:0;flex:none;accent-color:#2e9e5b}
+label.card{display:flex;align-items:center;gap:10px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
+.bar{margin:10px 0}.card .rb{margin:10px 0 0}
+nav button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style><script>Object.assign(D,{a_q:["Qishloq / shahar (masalan: Mehnatobod)","Село / город (напр.: Мехнатобод)","Village / city (e.g. Mehnatobod)"],a_m:["Mahalla (masalan: Navbahor)","Махалля (напр.: Навбахор)","Mahalla / neighborhood (e.g. Navbahor)"],mf:["{} mahallasi","махалля {}","{} mahalla"]})</script><script>
+Object.assign(D,{next:["Davom etish","Далее","Next"],back:["Orqaga","Назад","Back"],stp:["Qadam","Шаг","Step"]});
+var rs=1,R1={};
+const g1=()=>{const v=i=>($("#"+i)?.value||"").trim();if($("#fn"))R1={fn:v("fn"),ln:v("ln"),ph:v("ph"),em:v("em"),ap:{v:v("av"),t:v("at"),q:v("aq"),m:v("am"),h:v("ah")}}};
+function authView(){$("#nav").style.display="none";const reg=mode==="reg";let body;
+if(!reg)body=`<input id="un" placeholder="${t("un")}" autocapitalize="none">${EYE("pw")}<div class="err" id="er"></div><button class="w" id="go">${t("login")}</button><button type="button" class="s w" id="fp">${t("forgot")}</button>`;
+else if(rs===1)body=`<div class="mu" style="text-align:center;margin-bottom:6px">${t("stp")} 1/2</div><input id="fn" placeholder="${t("fn")}" value="${esc(R1.fn)}"><input id="ln" placeholder="${t("ln")}" value="${esc(R1.ln)}"><input id="ph" type="tel" placeholder="${t("ph")}" value="${esc(R1.ph)}"><input id="em" type="email" placeholder="${t("em")}" value="${esc(R1.em)}"><div class="mu" style="margin-top:8px">🏠 ${t("addrT")}</div>${addrHTML(R1.ap)}<div class="err" id="er"></div><button class="w" id="go">${t("next")} →</button>`;
+else body=`<div class="mu" style="text-align:center;margin-bottom:6px">${t("stp")} 2/2</div><div class="rb">👤 ${esc(R1.fn+" "+R1.ln)}<br>📍 ${esc(R1.ad)}</div><input id="un" placeholder="${t("un")}" autocapitalize="none">${EYE("pw")}<div class="err" id="er"></div><button class="w" id="go">${t("reg")}</button><button class="w s" id="bk2">← ${t("back")}</button>`;
+$("#v").innerHTML=`<div style="text-align:center;margin:20px 0"><h2 style="color:var(--g);font-size:34px;margin:0">Baraka</h2><div class="mu">${t("tag")}</div></div><select id="lg"><option value="uz">O‘zbekcha</option><option value="ru">Русский</option><option value="en">English</option></select><div class="tabs"><button class="${reg?"s":""}" id="tl">${t("login")}</button><button class="${reg?"":"s"}" id="tr">${t("reg")}</button></div><div class="card">${body}</div>`;
+$("#lg").value=S.lang;$("#lg").onchange=e=>{g1();S.lang=e.target.value;save();theme();authView()};eyes();
+$("#tl").onclick=()=>{g1();mode="login";authView()};$("#tr").onclick=()=>{mode="reg";rs=1;authView()};
+const un=$("#un");if(un)un.oninput=e=>{e.target.value=e.target.value.toLowerCase().replace(/[^a-z0-9_.]/g,"")};const bk=$("#bk2");if(bk)bk.onclick=()=>{rs=1;authView()};
+$("#go").onclick=async()=>{const v=i=>($("#"+i)?.value||"").trim(),er=m=>{const e=$("#er");e.textContent=t(m)+(m==="e8"&&sbWhy?" — "+sbWhy:"");e.style.color=m==="mailSent"?"var(--g)":""};
+if(!reg){const u0=v("un"),pw=$("#pw").value;if(!u0||!pw)return er("e1");const r=await sbLogin(u0,pw);if(r)return er(r);tab="home";return shell()}
+if(rs===1){const fn=v("fn"),ln=v("ln"),ph=v("ph"),em=v("em"),a=readAddr();if(!fn||!ln||!ph||!em||!a)return er("e2");if(!/^\+?[0-9 ()-]{9,16}$/.test(ph))return er("e3");if(!/^\S+@\S+\.\S+$/.test(em))return er("e4");R1={fn,ln,ph,em,ad:a.ad,ap:a.ap};rs=2;return authView()}
+const u0=v("un"),pw=$("#pw").value;if(!u0||!pw)return er("e1");if(pw.length<6)return er("e5");
+const r=await sbSignup(u0,pw);if(r)return er(r);toast(t("welcome")+", "+R1.fn+"!");R1={};rs=1;tab="home";shell()}}
+Object.assign(D,{hidph:["Raqamim ko‘rinmasin","Мой номер не показывать","Hide my phone number"],off:["Oddiy maslahat rejimi","Простой режим советов","Basic tips mode"]});
+</script><script>
+Object.assign(D,{e8:["Server xatosi, qayta urinib ko‘ring","Ошибка сервера, попробуйте ещё","Server error, try again"],e9:["Bu e-mail band","Этот e-mail занят","This email is taken"]});
+const SB="https://zwpxtnzkaxqmduatxrjw.supabase.co",KEY="sb_publishable_AAOI_0fQcJ3g-TuYpQGsYw_US_8QSlZ";
+let SS=null,lastProf="";try{SS=JSON.parse(localStorage.getItem("baraka_sb"))}catch(e){}
+const sbSave=()=>{try{localStorage.setItem("baraka_sb",JSON.stringify(SS))}catch(e){}};
+async function sbRefresh(){try{const r=await fetch(SB+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify({refresh_token:SS.refresh_token})});if(!r.ok){SS=null;sbSave();return false}SS=await r.json();sbSave();return true}catch(e){return false}}
+async function sbApi(path,o={}){const h={apikey:KEY,"Content-Type":"application/json",...(o.h||{})};if(SS&&SS.access_token)h.Authorization="Bearer "+SS.access_token;
+try{const r=await fetch(SB+path,{method:o.m||"GET",headers:h,body:o.b?JSON.stringify(o.b):undefined});if(r.status===401&&SS&&SS.refresh_token&&!o.rt&&await sbRefresh())return sbApi(path,{...o,rt:1});let j=null;try{j=JSON.parse(await r.text())}catch(e){}return{ok:r.ok,s:r.status,j}}catch(e){return{ok:false,s:0,j:null}}}
+const sbPj=u=>JSON.stringify([u.fn,u.ln,u.ph,u.ad,u.ap,u.bio,!!S.anon]);
+window.onSave=()=>{const u=me();if(!SS||!u||!u.id)return;const j=sbPj(u);if(j===lastProf)return;lastProf=j;sbApi("/rest/v1/profiles?id=eq."+u.id,{m:"PATCH",h:{Prefer:"return=minimal"},b:{fn:u.fn,ln:u.ln,ph:u.ph,ad:u.ad,ap:u.ap,bio:u.bio||"",anon:!!S.anon}})};
+async function sbPull(){const uid=SS.user.id,[a,b,c]=await Promise.all([sbApi("/rest/v1/public_posts?select=*&order=created_at.desc"),sbApi("/rest/v1/reservations?select=*"),sbApi("/rest/v1/orders?select=*&order=created_at.desc")]);
+const rv={};(b.j||[]).forEach(r=>rv[r.post_id]=r);
+if(a.ok)S.posts=(a.j||[]).map(p=>{const r=rv[p.id];return{id:p.id,u:p.mine?S.me:(p.owner||"x"+p.id),t:p.title,c:p.cat,qn:+p.qn,qu:p.qu,q:p.qn+" "+p.qu,a:p.addr,n:p.until_txt||"",nm:p.nm||"",ph:p.ph||"",ts:Date.parse(p.created_at),hn:p.hide_name?1:0,hp:p.hide_phone?1:0,taken:p.taken?1:0,rb:p.reserved_by?(p.reserved_by===uid?S.me:"x"):null,ri:r?{nm:r.nm,ph:r.ph,ad:r.ad,hn:r.hide_name?1:0}:null}});
+if(c.ok)S.orders=(c.j||[]).map(o=>({id:o.id,u:S.me,from:o.from_addr,to:o.to_addr,item:o.item,tf:o.tariff,pid:o.post_id,ts:Date.parse(o.created_at),c:o.cancelled?1:0}));
+const u=me();if(u){u.given=S.posts.filter(p=>p.u===S.me).length;u.got=S.posts.filter(p=>p.rb===S.me).length}}
+async function sbBoot(){const p=await sbApi("/rest/v1/profiles?id=eq."+SS.user.id+"&select=*");if(!p.ok||!p.j||!p.j[0])return"e8";const u=p.j[0];S.users=[u];S.me=u.un;S.anon=!!u.anon;lastProf=sbPj(u);await sbPull();save();return""}
+async function sbLogin(un,pw){const e=await sbApi("/rest/v1/rpc/email_for",{m:"POST",b:{u:un}});if(!e.ok)return"e8";if(!e.j)return"e7";
+try{const r=await fetch(SB+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify({email:e.j,password:pw})});if(!r.ok)return r.status===400?"e7":"e8";SS=await r.json();sbSave()}catch(x){return"e8"}return await sbBoot()}
+async function sbSignup(un,pw){const e=await sbApi("/rest/v1/rpc/email_for",{m:"POST",b:{u:un}});if(!e.ok)return"e8";if(e.j)return"e6";
+try{const r=await fetch(SB+"/auth/v1/signup",{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify({email:R1.em,password:pw})}),j=await r.json();if(!r.ok)return/regist|exist/i.test(JSON.stringify(j))?"e9":"e8";if(!j.access_token)return"e8";SS=j;sbSave()}catch(x){return"e8"}
+const p=await sbApi("/rest/v1/profiles",{m:"POST",h:{Prefer:"return=minimal"},b:{id:SS.user.id,un,fn:R1.fn,ln:R1.ln,ph:R1.ph,em:R1.em,ad:R1.ad,ap:R1.ap}});if(!p.ok){SS=null;sbSave();return"e8"}return await sbBoot()}
+async function start(){theme();if(SS&&!(await sbBoot()))return shell();S.me=null;authView()}
+async function rsv(id){const u=me(),r=await sbApi("/rest/v1/reservations",{m:"POST",h:{Prefer:"return=minimal"},b:{post_id:id,nm:u.fn+" "+u.ln,ph:u.ph,ad:u.ad,hide_name:!!S.anon}});$("#mo").classList.remove("on");toast(r.ok?t("ok2"):t(r.s===409?"reserved":"e8"));await sbPull();goCur()}
+async function unrsv(id){await sbApi("/rest/v1/reservations?post_id=eq."+id,{m:"DELETE"});toast(t("crOk"));$("#mo").classList.remove("on");await sbPull();goCur()}
+function mkOrder(f,to,item,tf,pid){sbApi("/rest/v1/orders",{m:"POST",h:{Prefer:"return=minimal"},b:{post_id:pid||null,from_addr:f,to_addr:to,item,tariff:tf}}).then(sbPull).then(()=>{if(tab==="taxi")taxi()})}
+async function otherProf(id){if(id===S.me){tab="me";return shell()}if(id!==lastU)showL=false;lastU=id;cur=()=>otherProf(id);
+const r=await sbApi("/rest/v1/public_profiles?id=eq."+id+"&select=*"),pr=(r.j&&r.j[0])||{},ps=S.posts.filter(p=>p.u===id),nm=pr.fn?(pr.fn+" "+(pr.ln||"")):(ps[0]?ps[0].nm:"");
+$("#v").innerHTML=`<button class="s" id="bk">← ${t("back")}</button><div class="row" style="margin-top:14px"><div class="av"><div>${nm?esc(nm.split(" ").map(w=>w[0]).join("").slice(0,2)).toUpperCase():"👤"}</div></div><div class="st"><div data-l style="cursor:pointer"><b>${pr.given??ps.length}</b><span class="mu">${t("posts")}</span></div><div><b>${pr.given??ps.length}</b><span class="mu">${t("gave")}</span></div><div><b>${pr.got??0}</b><span class="mu">${t("got")}</span></div></div></div><div style="margin:10px 0">${nm?`<b>${esc(nm)}</b>${pr.un?`<div class="mu">@${esc(pr.un)}</div>`:""}`:""}<div>${esc(pr.bio||t("bio0"))}</div></div>${showL?'<div class="g2">'+ps.map(cardH).join("")+'</div>':`<div class="grid">${ps.map(p=>`<div data-l>${emo(p)}<small>${esc(p.t)}</small></div>`).join("")}</div>`}`;
+$("#bk").onclick=home2;document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{showL=!showL;otherProf(id)});
+document.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>rsv(b.dataset.id));document.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>unrsv(b.dataset.x));document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>modal2(S.posts.find(x=>x.id==b.dataset.d)))}
+setInterval(async()=>{if(!SS||!S.me||$("#mo").classList.contains("on")||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;await sbPull();if(tab==="home")goCur();else if(tab==="taxi")taxi()},10000);
+</script>
+<script>
+Object.assign(D,{loc:["Joylashuvim","Моё местоположение","My location"],locN:["Hali belgilanmagan","Не отмечено","Not set"],locSet:["📍 Joylashuvimni belgilash","📍 Отметить местоположение","📍 Mark my location"],locAsk:["Lokatsiyaga ruxsat bering…","Разрешите геолокацию…","Allow location access…"],noLoc:["lokatsiya berilmadi","без геолокации","no location"],route:["Yo‘nalish","Маршрут","Directions"]});
+var sbWhy="";
+const EY0='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',EY1=EY0.replace("</svg>",'<path d="M3 3l18 18"/></svg>');
+const sbMsg=j=>(j&&(j.msg||j.message||j.error_description||j.hint||j.error_code))||"";
+async function sbApi(path,o={}){const h={apikey:KEY,"Content-Type":"application/json",...(o.h||{})};if(SS&&SS.access_token)h.Authorization="Bearer "+SS.access_token;
+try{const r=await fetch(SB+path,{method:o.m||"GET",headers:h,body:o.b?JSON.stringify(o.b):undefined});if(r.status===401&&SS&&SS.refresh_token&&!o.rt&&await sbRefresh())return sbApi(path,{...o,rt:1});let j=null;try{j=JSON.parse(await r.text())}catch(e){}
+if(!r.ok)sbWhy=path.split("?")[0].replace("/rest/v1/","")+" → "+r.status+" "+sbMsg(j);return{ok:r.ok,s:r.status,j}}catch(e){sbWhy="tarmoq: "+e.message+" (sayt Netlify/Vercel’da ochilganmi?)";return{ok:false,s:0,j:null}}}
+async function sbAuth(p,b){try{const r=await fetch(SB+p,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify(b)});let j=null;try{j=await r.json()}catch(e){}if(!r.ok)sbWhy="auth "+r.status+" "+sbMsg(j);return{ok:r.ok,s:r.status,j}}catch(e){sbWhy="tarmoq: "+e.message+" (sayt Netlify/Vercel’da ochilganmi?)";return{ok:false,s:0,j:null}}}
+async function sbLogin(un,pw){const e=await sbApi("/rest/v1/rpc/email_for",{m:"POST",b:{u:un}});if(!e.ok)return"e8";if(!e.j)return"e7";const r=await sbAuth("/auth/v1/token?grant_type=password",{email:e.j,password:pw});if(!r.ok)return r.s===400?"e7":"e8";SS=r.j;sbSave();return await sbBoot()}
+async function sbSignup(un,pw){const e=await sbApi("/rest/v1/rpc/email_for",{m:"POST",b:{u:un}});if(!e.ok)return"e8";if(e.j)return"e6";
+const r=await sbAuth("/auth/v1/signup",{email:R1.em,password:pw});if(!r.ok)return/regist|exist/i.test(JSON.stringify(r.j))?"e9":"e8";if(!r.j.access_token){sbWhy="Supabase’da Authentication → Email → ‘Confirm email’ ni o‘chiring";return"e8"}SS=r.j;sbSave();
+const p=await sbApi("/rest/v1/profiles",{m:"POST",h:{Prefer:"return=minimal"},b:{id:SS.user.id,un,fn:R1.fn,ln:R1.ln,ph:R1.ph,em:R1.em,ad:R1.ad,ap:R1.ap}});if(!p.ok){SS=null;sbSave();return"e8"}return await sbBoot()}
+const getLoc=()=>new Promise(r=>{if(!navigator.geolocation)return r(S.loc||null);navigator.geolocation.getCurrentPosition(p=>{S.loc={lat:p.coords.latitude,lng:p.coords.longitude};save();r(S.loc)},()=>r(null),{enableHighAccuracy:true,timeout:9000})});
+async function sbPull(){const uid=SS.user.id,[a,b,c]=await Promise.all([sbApi("/rest/v1/public_posts?select=*&order=created_at.desc"),sbApi("/rest/v1/reservations?select=*"),sbApi("/rest/v1/orders?select=*&order=created_at.desc")]);
+const rv={};(b.j||[]).forEach(r=>rv[r.post_id]=r);
+if(a.ok)S.posts=(a.j||[]).map(p=>{const r=rv[p.id];return{id:p.id,u:p.mine?S.me:(p.owner||"x"+p.id),t:p.title,c:p.cat,qn:+p.qn,qu:p.qu,q:p.qn+" "+p.qu,a:p.addr,n:p.until_txt||"",nm:p.nm||"",ph:p.ph||"",ts:Date.parse(p.created_at),hn:p.hide_name?1:0,hp:p.hide_phone?1:0,taken:p.taken?1:0,lat:p.lat,lng:p.lng,rb:p.reserved_by?(p.reserved_by===uid?S.me:"x"):null,ri:r?{nm:r.nm,ph:r.ph,ad:r.ad,hn:r.hide_name?1:0,lat:r.lat,lng:r.lng}:null}});
+if(c.ok)S.orders=(c.j||[]).map(o=>({id:o.id,u:S.me,from:o.from_addr,to:o.to_addr,item:o.item,tf:o.tariff,pid:o.post_id,ts:Date.parse(o.created_at),c:o.cancelled?1:0}));
+const u=me();if(u){u.given=S.posts.filter(p=>p.u===S.me).length;u.got=S.posts.filter(p=>p.rb===S.me).length}}
+async function rsv(id){const u=me();toast(t("locAsk"));const L=await getLoc(),r=await sbApi("/rest/v1/reservations",{m:"POST",h:{Prefer:"return=minimal"},b:{post_id:id,nm:u.fn+" "+u.ln,ph:u.ph,ad:u.ad,hide_name:!!S.anon,lat:L?L.lat:null,lng:L?L.lng:null}});$("#mo").classList.remove("on");toast(r.ok?t("ok2")+(L?"":" ("+t("noLoc")+")"):t(r.s===409?"reserved":"e8"));await sbPull();goCur()}
+const mapBox=(o,full)=>o&&o.lat!=null?`<div class="mu" style="margin-top:6px">📍 ${(+o.lat).toFixed(5)}, ${(+o.lng).toFixed(5)} · <a href="https://www.google.com/maps/dir/?api=1&destination=${o.lat},${o.lng}" target="_blank" rel="noopener">${t("route")}</a></div>${full?`<iframe class="map" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=${o.lng-.004},${o.lat-.003},${o.lng+.004},${o.lat+.003}&layer=mapnik&marker=${o.lat},${o.lng}"></iframe>`:""}`:"";
+const locCard=()=>`<div class="card"><b>📍 ${t("loc")}</b><div class="mu">${S.loc?S.loc.lat.toFixed(5)+", "+S.loc.lng.toFixed(5):t("locN")}</div>${S.loc?mapBox(S.loc,1):""}<button class="w s" id="mkloc">${t("locSet")}</button></div>`;
+const stories=()=>{const m=new Map();S.posts.forEach(p=>{if(!p.hn&&p.u&&p.u!==S.me&&!m.has(p.u))m.set(p.u,p)});return m.size?`<div class="chips st2">${[...m.values()].map(p=>`<div class="stc">${circ(p,54)}<small>${esc((p.nm||"").split(" ")[0])}</small></div>`).join("")}</div>`:""};
+document.addEventListener("click",async e=>{if(!e.target.closest("#mkloc"))return;toast(t("locAsk"));const L=await getLoc();if(L)taxi();else toast(t("noLoc"))});
+</script><style>.li>.row{margin:0 0 6px 2px!important}.map{width:100%;height:170px;border:0;border-radius:12px;margin-top:6px}.st2{gap:14px}.stc{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:62px}.stc small{font-size:11px;color:var(--mu)}.eye svg{display:block}.rb a,.mu a{color:var(--g);font-weight:600}</style>
+<script>
+Object.assign(D,{forgot:["Parolni unutdingizmi?","Забыли пароль?","Forgot password?"],mailSent:["Tasdiqlash xati e-mailingizga yuborildi. Havolani bosing, so‘ng kiring.","Письмо с подтверждением отправлено. Перейдите по ссылке и войдите.","Confirmation email sent. Open the link, then log in."],mailSent2:["Tiklash havolasi e-mailga yuborildi","Ссылка для сброса отправлена на e-mail","Reset link sent to your email"],emIn:["E-mail manzilingiz","Ваш e-mail","Your email"],send:["Yuborish","Отправить","Send"],newPw:["Yangi parol","Новый пароль","New password"],yg:["Yandex Go’da chaqirish","Вызвать в Yandex Go","Call in Yandex Go"],ygN:["Yandex Go uchun ikkala tomon lokatsiyasi kerak (joylashuvni belgilang)","Для Yandex Go нужны геолокации обеих сторон","Both locations are needed for Yandex Go"]});
+async function sbSignup(un,pw){const e=await sbApi("/rest/v1/rpc/email_for",{m:"POST",b:{u:un}});if(!e.ok)return"e8";if(e.j)return"e6";
+const r=await sbAuth("/auth/v1/signup",{email:R1.em,password:pw,data:{un,fn:R1.fn,ln:R1.ln,ph:R1.ph,ad:R1.ad,ap:R1.ap}});if(!r.ok)return/regist|exist/i.test(JSON.stringify(r.j))?"e9":"e8";
+if(!r.j.access_token)return"mailSent";SS=r.j;sbSave();return await sbBoot()}
+function resetView(){$("#nav").style.display="none";$("#v").innerHTML=`<h2>🔑 ${t("newPw")}</h2><div class="card">${EYE("pw")}<div class="err" id="er"></div><button class="w" id="go">${t("save")}</button></div>`;eyes();
+$("#go").onclick=async()=>{const p=$("#pw").value;if(p.length<6)return $("#er").textContent=t("e5");const r=await sbApi("/auth/v1/user",{m:"PUT",b:{password:p}});if(!r.ok)return $("#er").textContent=t("e8")+" — "+sbWhy;toast(t("saved"));(await sbBoot())?authView():shell()}}
+async function start(){theme();const h=new URLSearchParams(location.hash.slice(1));
+if(h.get("access_token")){SS={access_token:h.get("access_token"),refresh_token:h.get("refresh_token")};const u=await sbApi("/auth/v1/user");history.replaceState(null,"",location.pathname+location.search);
+if(u.ok){SS.user=u.j;sbSave();if(h.get("type")==="recovery")return resetView();if(!(await sbBoot()))return shell()}else{SS=null;sbSave()}}
+else if(SS&&!(await sbBoot()))return shell();
+S.me=null;authView()}
+document.addEventListener("click",e=>{if(!e.target.closest("#fp"))return;$("#sheet").innerHTML=`<h2>🔑 ${t("forgot")}</h2><input id="fem" type="email" placeholder="${t("emIn")}"><button class="w" id="fsend">${t("send")}</button><button class="w s" id="fcl">${t("close")}</button>`;$("#mo").classList.add("on");$("#fcl").onclick=()=>$("#mo").classList.remove("on");
+$("#fsend").onclick=async()=>{const m=$("#fem").value.trim();if(!/^\S+@\S+\.\S+$/.test(m))return toast(t("e4"));const r=await sbAuth("/auth/v1/recover?redirect_to="+encodeURIComponent(location.origin+location.pathname),{email:m});$("#mo").classList.remove("on");toast(r.ok?t("mailSent2"):t("e8")+" — "+sbWhy)}});
+const yg=p=>{const a=p.lat!=null?p:null,b=p.ri&&p.ri.lat!=null?p.ri:null;return a&&b?`<a class="btn w" target="_blank" rel="noopener" href="https://3.redirect.appmetrica.yandex.com/route?start-lat=${a.lat}&start-lon=${a.lng}&end-lat=${b.lat}&end-lon=${b.lng}&level=50&ref=baraka&appmetrica_tracking_id=1178268795219780156">🚕 ${t("yg")}</a>`:`<div class="mu">${t("ygN")}</div>`};
+var aiOk=false;
+function ai(){$("#v").innerHTML=`<h2>✨ ${t("ai")}</h2><div id="ch"></div><div class="row"><input id="m" placeholder="${t("q")}"><button id="snd" style="margin-top:5px">➤</button></div><div class="mu">${aiOk?t("on"):t("off")}</div>`;
+const draw=()=>{$("#ch").innerHTML=(chat.length?chat:[{r:"bot",x:t("hello")}]).map(m=>`<div class="msg ${m.r}">${esc(m.x)}</div>`).join("")};draw();
+const go=async()=>{const q=$("#m").value.trim();if(!q)return;$("#m").value="";chat.push({r:"me",x:q},{r:"bot",x:"..."});draw();const r=await sbApi("/functions/v1/ai",{m:"POST",b:{q,lang:S.lang}});let a=r.ok&&r.j&&r.j.text;aiOk=!!a;if(!a)a=t("tip");chat[chat.length-1].x=a;draw()};
+$("#snd").onclick=go;$("#m").onkeydown=e=>{if(e.key==="Enter")go()}}
+</script>
+<script>
+Object.assign(D,{rate:["E-mail yuborish limiti tugadi. Bir soatdan keyin urinib ko‘ring.","Лимит отправки писем исчерпан. Попробуйте через час.","Email sending limit reached. Try again in an hour."]});
+async function sbTaken(un){let e=await sbApi("/rest/v1/rpc/username_taken",{m:"POST",b:{u:un}});if(e.ok)return e.j===true?1:0;e=await sbApi("/rest/v1/rpc/email_for",{m:"POST",b:{u:un}});return e.ok?(e.j?1:0):-1}
+async function sbSignup(un,pw){const k=await sbTaken(un);if(k<0)return"e8";if(k)return"e6";
+const r=await sbAuth("/auth/v1/signup",{email:R1.em,password:pw,data:{un,fn:R1.fn,ln:R1.ln,ph:R1.ph,ad:R1.ad,ap:R1.ap}});if(!r.ok)return r.s===429?"rate":/regist|exist/i.test(JSON.stringify(r.j))?"e9":"e8";
+if(!r.j.access_token)return"mailSent";SS=r.j;sbSave();return await sbBoot()}
+async function sbLogin(un,pw){const r=await sbAuth("/functions/v1/login",{un,pw});
+if(r.ok&&r.j&&r.j.access_token){SS=r.j;sbSave();return await sbBoot()}if(r.s===400)return"e7";
+const e=await sbApi("/rest/v1/rpc/email_for",{m:"POST",b:{u:un}});if(!e.ok)return"e8";if(!e.j)return"e7";
+const a=await sbAuth("/auth/v1/token?grant_type=password",{email:e.j,password:pw});if(!a.ok)return a.s===400?"e7":"e8";SS=a.j;sbSave();return await sbBoot()}
+</script>
+</body></html>
